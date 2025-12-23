@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text2Voice</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="app">
+        <div class="hero">
+            <div class="header">
+                <h1>
+                    Text to Speech <span class="highlight">Converter</span>
+                </h1>
+            </div>
+
+            <div class="input-section">
+                <label for="text-input" class="label">Enter Your Text</label>
+                <textarea id="text-input" placeholder="Type or paste your text here..." rows="6"></textarea>
+                <div class="char-count">
+                    <span id="char-count">0</span> characters
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="setting-group">
+                    <label for="voice-select" class="label">Voice</label>
+                    <select id="voice-select">
+                        <option>Loading voices...</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="rate-slider" class="label">
+                        Speed: <span id="rate-value">1.0</span>x
+                    </label>
+                    <input type="range" id="rate-slider" min="0.5" max="2" step="0.1" value="1" />
+                </div>
+
+                <div class="setting-group">
+                    <label for="pitch-slider" class="label">
+                        Pitch: <span id="pitch-value">1.0</span>
+                    </label>
+                    <input type="range" id="pitch-slider" min="0.5" max="2" step="0.1" value="1" />
+                </div>
+
+                <div class="setting-group">
+                    <label for="volume-slider" class="label">
+                        Volume: <span id="volume-value">100</span>%
+                    </label>
+                    <input type="range" id="volume-slider" min="0" max="100" step="5" value="100" />
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="speak-btn" type="button" class="btn btn-primary">
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">Speak</span>
+                </button>
+
+                <button id="pause-btn" type="button" class="btn btn-secondary" disabled>
+                    <span class="btn-icon">⏸</span>
+                    <span class="btn-text">Pause</span>
+                </button>
+
+                <button id="stop-btn" type="button" class="btn btn-danger" disabled>
+                    <span class="btn-icon">⏹</span>
+                    <span class="btn-text">Stop</span>
+                </button>
+
+                <button id="download-btn" type="button" class="btn btn-info"
+                    title="Download as audio (browser support varies)">
+                    <span class="btn-text">Save</span>
+                </button>
+            </div>
+
+            <div class="status-bar" id="status-bar">
+                Ready to convert text to speech
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
